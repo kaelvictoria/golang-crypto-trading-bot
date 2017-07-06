@@ -1,7 +1,6 @@
 package strategies
 
 import (
-	"encoding/json"
 	"fmt"
 	"time"
 
@@ -20,11 +19,11 @@ func init() {
 	})
 	AddStrategy(&WatchStrategy{
 		Label:           "WatchEvery5Minutes",
-		RefreshInterval: time.Minute * 5,
+		RefreshInterval: time.Second * 5,
 	})
 	AddStrategy(&WatchStrategy{
 		Label:           "TestWatch",
-		RefreshInterval: time.Minute * 5,
+		RefreshInterval: time.Second,
 	})
 }
 
@@ -56,12 +55,7 @@ func (w *WatchStrategy) OnCandleUpdate(wrapper exchangeWrappers.ExchangeWrapper,
 		return Invalid, -1, -1, err
 	}
 
-	JSONContent, err := json.Marshal(market.Summary)
-	if err != nil {
-		return Invalid, -1, -1, err
-	}
-
-	fmt.Println(string(JSONContent))
+	fmt.Println(market)
 	return DoNothing, 0, 0, nil
 }
 
