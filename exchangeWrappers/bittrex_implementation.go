@@ -88,19 +88,34 @@ func (wrapper BittrexWrapper) GetMarketSummaries(markets map[string]*environment
 		return err
 	}
 	for _, summary := range bittrexSummaries {
-		markets[summary.MarketName].Summary = convertFromBittrexMarketSummary(summary)
+		markets[summary.MarketName].Summary = environment.MarketSummary{
+			High:   summary.High,
+			Low:    summary.Low,
+			Volume: summary.Volume,
+			Bid:    summary.Bid,
+			Ask:    summary.Ask,
+			Last:   summary.Last,
+		}
 	}
 	return nil
 }
 
 // GetMarketSummary gets the current market summary.
 func (wrapper BittrexWrapper) GetMarketSummary(market *environment.Market) error {
-	bittrexSummary, err := wrapper.bittrexAPI.GetMarketSummary(market.Name)
+	summaryArray, err := wrapper.bittrexAPI.GetMarketSummary(market.Name)
 	if err != nil {
 		return err
 	}
+	summary := summaryArray[0]
 
-	market.Summary = convertFromBittrexMarketSummary(bittrexSummary[0])
+	market.Summary = environment.MarketSummary{
+		High:   summary.High,
+		Low:    summary.Low,
+		Volume: summary.Volume,
+		Bid:    summary.Bid,
+		Ask:    summary.Ask,
+		Last:   summary.Last,
+	}
 	return nil
 }
 
